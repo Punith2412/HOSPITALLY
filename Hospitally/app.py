@@ -4,63 +4,64 @@ from flask_jwt_extended import JWTManager, create_access_token
 import psycopg2
 
 app = Flask(__name__)
-
 app.config["JWT_SECRET_KEY"] = os.environ.get("JWT_SECRET_KEY", "super-secret-key")
 jwt = JWTManager(app)
 
 
 def get_conn():
     database_url = os.environ.get("DATABASE_URL")
-    if database_url:
-        if database_url.startswith("postgres://"):
-            database_url = database_url.replace("postgres://", "postgresql://", 1)
-        return psycopg2.connect(database_url)
-    return psycopg2.connect(
-        host="localhost",
-        database="hemotrix",
-        user="postgres",
-        password="pass",
-    )
+    if not database_url:
+        raise RuntimeError("DATABASE_URL is not set in Render Environment")
+
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace("postgres://", "postgresql://", 1)
+
+    # Render Postgres requires SSL
+    if "sslmode=" not in database_url:
+        database_url += ("&" if "?" in database_url else "?") + "sslmode=require"
+
+    return psycopg2.connect(database_url)
 
 
 def init_db():
-    try:
-        conn = get_conn()
-        cur = conn.cursor()
-        cur.execute("""
-            CREATE TABLE IF NOT EXISTS request_blood (
-                id SERIAL PRIMARY KEY,
-                hospital_name TEXT,
-                contact_person TEXT,
-                contact TEXT,
-                email TEXT,
-                blood_group TEXT,
-                units TEXT,
-                required_date TEXT,
-                purpose TEXT
-            );
-        """)
-        cur.execute("""
-            CREATE TABLE IF NOT EXISTS donor (
-                id SERIAL PRIMARY KEY,
-                name TEXT,
-                age TEXT,
-                gender TEXT,
-                blood_group TEXT,
-                phone TEXT,
-                email TEXT,
-                city TEXT,
-                last_donation TEXT
-            );
-        """)
-        conn.commit()
-        cur.close()
-        conn.close()
-    except Exception as e:
-        print("init_db warning:", e)
+    conn = get_conn()
+    cur = conn.cursor()
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS request_blood (
+            id SERIAL PRIMARY KEY,
+            hospital_name TEXT,
+            contact_person TEXT,
+            contact TEXT,
+            email TEXT,
+            blood_group TEXT,
+            units TEXT,
+            required_date TEXT,
+            purpose TEXT
+        );
+    """)
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS donor (
+            id SERIAL PRIMARY KEY,
+            name TEXT,
+            age TEXT,
+            gender TEXT,
+            blood_group TEXT,
+            phone TEXT,
+            email TEXT,
+            city TEXT,
+            last_donation TEXT
+        );
+    """)
+    conn.commit()
+    cur.close()
+    conn.close()
+    print("Database tables ready")
 
 
-init_db()
+try:
+    init_db()
+except Exception as e:
+    print("init_db failed:", e)
 
 form = []
 
@@ -78,26 +79,30 @@ def blood():
 @app.route("/request_blood", methods=["POST", "GET"])
 def request_blood():
     if request.method == "POST":
-        hospital_name = request.form["hospital_name"]
-        contact_person = request.form["contact_person"]
-        contact = request.form["contact_number"]
-        email = request.form["email"]
-        blood_group = request.form["blood_group"]
-        units = request.form["units"]
-        required_date = request.form["required_date"]
-        purpose = request.form["purpose"]
+        try:
+            hospital_name = request.form.get("hospital_name", "")
+            contact_person = request.form.get("contact_person", "")
+            contact = request.form.get("contact_number", "")
+            email = request.form.get("email", "")
+            blood_group = request.form.get("blood_group", "")
+            units = request.form.get("units", "")
+            required_date = request.form.get("required_date", "")
+            purpose = request.form.get("purpose", "")
 
-        conn = get_conn()
-        cur = conn.cursor()
-        cur.execute("""
-            INSERT INTO request_blood
-            (hospital_name, contact_person, contact, email, blood_group, units, required_date, purpose)
-            VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
-        """, (hospital_name, contact_person, contact, email, blood_group, units, required_date, purpose))
-        conn.commit()
-        cur.close()
-        conn.close()
-        return redirect("/")
+            conn = get_conn()
+            cur = conn.cursor()
+            cur.execute("""
+                INSERT INTO request_blood
+                (hospital_name, contact_person, contact, email, blood_group, units, required_date, purpose)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
+            """, (hospital_name, contact_person, contact, email, blood_group, units, required_date, purpose))
+            conn.commit()
+            cur.close()
+            conn.close()
+            return redirect("/")
+        except Exception as e:
+            # Show real error so we can fix it
+            return f"<h2>Database error</h2><pre>{e}</pre>", 500
 
     return render_template("request_blood.html")
 
@@ -105,26 +110,29 @@ def request_blood():
 @app.route("/doner", methods=["POST", "GET"])
 def doner():
     if request.method == "POST":
-        name = request.form["name"]
-        age = request.form["age"]
-        gender = request.form["gender"]
-        blood_group = request.form["blood_group"]
-        phone = request.form["phone"]
-        email = request.form["email"]
-        city = request.form["city"]
-        last_donation = request.form["last_donation"]
+        try:
+            name = request.form.get("name", "")
+            age = request.form.get("age", "")
+            gender = request.form.get("gender", "")
+            blood_group = request.form.get("blood_group", "")
+            phone = request.form.get("phone", "")
+            email = request.form.get("email", "")
+            city = request.form.get("city", "")
+            last_donation = request.form.get("last_donation", "")
 
-        conn = get_conn()
-        cur = conn.cursor()
-        cur.execute("""
-            INSERT INTO donor
-            (name, age, gender, blood_group, phone, email, city, last_donation)
-            VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
-        """, (name, age, gender, blood_group, phone, email, city, last_donation))
-        conn.commit()
-        cur.close()
-        conn.close()
-        return redirect("/")
+            conn = get_conn()
+            cur = conn.cursor()
+            cur.execute("""
+                INSERT INTO donor
+                (name, age, gender, blood_group, phone, email, city, last_donation)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
+            """, (name, age, gender, blood_group, phone, email, city, last_donation))
+            conn.commit()
+            cur.close()
+            conn.close()
+            return redirect("/")
+        except Exception as e:
+            return f"<h2>Database error</h2><pre>{e}</pre>", 500
 
     return render_template("doner.html")
 
