@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+  <defs>
+    <linearGradient id="winBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+  </defs>
+  <!-- Browser Frame -->
+  <rect width="1200" height="660" rx="16" fill="#0f172a"/>
+  <rect x="16" y="16" width="1168" height="628" rx="12" fill="url(#winBg)"/>
+  <!-- Top Browser Bar -->
+  <rect x="16" y="16" width="1168" height="44" rx="12" fill="#e2e8f0"/>
+  <circle cx="44" cy="38" r="6" fill="#ef4444"/>
+  <circle cx="64" cy="38" r="6" fill="#f59e0b"/>
+  <circle cx="84" cy="38" r="6" fill="#10b981"/>
+  <rect x="340" y="25" width="520" height="26" rx="13" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#475569">https://hospitally-39el.onrender.com/</text>
+
+  <!-- App Navbar -->
+  <rect x="16" y="60" width="1168" height="62" fill="#ffffff"/>
+  <line x1="16" y1="122" x2="1184" y2="122" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56" y="98" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#dc2626">Hemotrix</text>
+  <text x="200" y="97" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#334155">Home</text>
+  <text x="270" y="97" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#334155">Donate</text>
+  <text x="350" y="97" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#334155">Request Blood</text>
+  <text x="480" y="97" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#334155">Admin Login</text>
+  <rect x="990" y="74" width="154" height="34" rx="8" fill="#dc2626"/>
+  <text x="1067" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Emergency Request</text>
+
+  <!-- Hero Section -->
+  <rect x="48" y="144" width="1104" height="170" rx="16" fill="#0f172a"/>
+  <text x="88" y="198" font-family="system-ui, sans-serif" font-size="34" font-weight="800" fill="#ffffff">Fresh Blood. Faster Response. Saved Lives.</text>
+  <text x="88" y="232" font-family="system-ui, sans-serif" font-size="16" fill="#cbd5e1">Connecting verified volunteer donors with hospitals in critical need across every blood group.</text>
+  <rect x="88" y="254" width="160" height="40" rx="8" fill="#dc2626"/>
+  <text x="168" y="279" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Request Blood</text>
+  <rect x="264" y="254" width="170" height="40" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="349" y="279" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#f8fafc">Register as Donor</text>
+
+  <!-- Blood Group Availability Grid -->
+  <text x="48" y="352" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Available Blood Groups</text>
+  <g transform="translate(48, 370)" font-family="system-ui, sans-serif">
+    <rect x="0" y="0" width="124" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="62" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#dc2626">A+</text>
+    <text x="62" y="66" text-anchor="middle" font-size="12" fill="#64748b">Verified Donors</text>
+
+    <rect x="140" y="0" width="124" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="202" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#dc2626">A-</text>
+    <text x="202" y="66" text-anchor="middle" font-size="12" fill="#64748b">Verified Donors</text>
+
+    <rect x="280" y="0" width="124" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="342" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#dc2626">B+</text>
+    <text x="342" y="66" text-anchor="middle" font-size="12" fill="#64748b">Verified Donors</text>
+
+    <rect x="420" y="0" width="124" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="482" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#dc2626">B-</text>
+    <text x="482" y="66" text-anchor="middle" font-size="12" fill="#64748b">Verified Donors</text>
+
+    <rect x="560" y="0" width="124" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="622" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#dc2626">O+</text>
+    <text x="622" y="66" text-anchor="middle" font-size="12" fill="#64748b">Verified Donors</text>
+
+    <rect x="700" y="0" width="124" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="762" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#dc2626">O-</text>
+    <text x="762" y="66" text-anchor="middle" font-size="12" fill="#64748b">Universal Donor</text>
+
+    <rect x="840" y="0" width="124" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="902" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#dc2626">AB+</text>
+    <text x="902" y="66" text-anchor="middle" font-size="12" fill="#64748b">Verified Donors</text>
+
+    <rect x="980" y="0" width="124" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="1042" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#dc2626">AB-</text>
+    <text x="1042" y="66" text-anchor="middle" font-size="12" fill="#64748b">Verified Donors</text>
+  </g>
+
+  <!-- Hospital Request Form Preview Card -->
+  <rect x="48" y="480" width="1104" height="140" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="80" y="514" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Hospital Blood Request &amp; Donor Matching</text>
+  <rect x="80" y="534" width="240" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="96" y="559" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Hospital Name</text>
+  <rect x="340" y="534" width="180" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="356" y="559" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Blood Group (O-)</text>
+  <rect x="540" y="534" width="180" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="556" y="559" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Units Needed</text>
+  <rect x="740" y="534" width="180" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="756" y="559" font-family="system-ui, sans-serif" font-size="13" fill="#64748b">Urgency: Critical</text>
+  <rect x="940" y="534" width="180" height="40" rx="8" fill="#dc2626"/>
+  <text x="1030" y="559" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Submit Request</text>
+</svg>
