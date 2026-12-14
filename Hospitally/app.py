@@ -116,11 +116,14 @@ def doner_page():
     return render_template("doner.html")
 
 
-@app.route("/request_blood", methods=["POST"])
+@app.route("/request_blood", methods=["GET", "POST"])
 def request_blood():
+    if request.method == "GET":
+        return render_template("request_blood.html")
+
     hospital_name = request.form.get("hospital_name")
     contact_person = request.form.get("contact_person")
-    contact = request.form.get("contact")
+    contact = request.form.get("contact_number") or request.form.get("contact")
     email = request.form.get("email")
     blood_group = request.form.get("blood_group")
     units = request.form.get("units")
